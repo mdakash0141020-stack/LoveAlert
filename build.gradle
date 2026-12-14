@@ -1,16 +1,47 @@
-plugins {
-    id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
-}
 
-android {
-    namespace 'com.lovealert.app'
-    compileSdk 35
-    defaultConfig {
-        applicationId 'com.lovealert.app'
-        minSdk 26
-        targetSdk 35
-        versionCode 1
-        versionName '1.0'
+package com.lovealert.app
+
+import android.app.Activity
+import android.os.Bundle
+import android.content.Intent
+import android.provider.Settings
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(40, 60, 40, 40)
+        }
+
+        val title = TextView(this).apply {
+            text = "❤️ LoveAlert"
+            textSize = 30f
+        }
+
+        val status = TextView(this).apply {
+            text = "Notification Permission পরীক্ষা করুন"
+            textSize = 18f
+        }
+
+        val button = Button(this).apply {
+            text = "Enable Notification Permission"
+            setOnClickListener {
+                startActivity(
+                    Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+                )
+            }
+        }
+
+        layout.addView(title)
+        layout.addView(status)
+        layout.addView(button)
+
+        setContentView(layout)
     }
 }
